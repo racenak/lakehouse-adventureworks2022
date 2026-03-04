@@ -26,7 +26,9 @@ services:
       - lake-house-network
 
   hive-metastore:
-    image: "my-hive:latest"
+    build:
+      context: .
+      dockerfile: Dockerfile.hive
     hostname: hive-metastore
     ports:
       - "9083:9083" # Metastore Thrift
@@ -49,7 +51,9 @@ services:
       - lake-house-network
 
   source-mssql:
-    image: adventureworks2022-mssql:latest
+    build:
+      context: .
+      dockerfile: Dockerfile.mssql
     container_name: source-mssql
     environment:
       SA_PASSWORD: "YourStrong!Passw0rd"

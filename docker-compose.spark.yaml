@@ -1,6 +1,8 @@
 services:
   spark-master:
-    image: my-spark:latest
+    build:
+      context: .
+      dockerfile: Dockerfile.spark
     hostname: spark-master
     ports:
       - "8081:8080"
@@ -13,7 +15,9 @@ services:
       - lake-house-network
 
   spark-worker:
-    image: my-spark:latest
+    build:
+      context: .
+      dockerfile: Dockerfile.spark
     volumes:
       - ./spark/conf:/opt/spark/conf
     command: ["/bin/bash", "-c", "/opt/spark/sbin/start-worker.sh spark://spark-master:7077 && tail -f /dev/null"]
@@ -21,7 +25,9 @@ services:
       - lake-house-network
 
   spark-connect:
-    image: my-spark:latest
+    build:
+      context: .
+      dockerfile: Dockerfile.spark
     ports:
       - "4040:4040"
       - "15002:15002"
