@@ -1,11 +1,11 @@
-FROM openjdk:8-jre-slim-bullseye
+FROM openjdk:26-ea-17-jdk-slim
 
 WORKDIR /opt
 
 ENV HADOOP_VERSION=3.2.0
 ENV METASTORE_VERSION=3.0.0
 
-RUN apt-get update && apt-get install -y netcat curl
+RUN apt-get update && apt-get install -y curl
 
 ENV HADOOP_HOME=/opt/hadoop-${HADOOP_VERSION}
 ENV HIVE_HOME=/opt/apache-hive-metastore-${METASTORE_VERSION}-bin
@@ -22,7 +22,7 @@ RUN curl -L https://downloads.apache.org/hive/hive-standalone-metastore-${METAST
     rm -rf postgresql-42.4.0.jar && \
     rm -rf hive-exec-${METASTORE_VERSION}.jar
 
-COPY scripts/entrypoint.sh /entrypoint.sh
+COPY entrypoint.sh /entrypoint.sh
 # COPY ./hive-exec-3.0.0.jar ${HIVE_HOME}/lib/
 
 
